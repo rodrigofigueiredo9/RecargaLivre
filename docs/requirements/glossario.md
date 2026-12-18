@@ -8,7 +8,7 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 
 | Termo | No código | Definição |
 | --- | --- | --- |
-| Eletroposto | `Station` | Local físico com um ou mais conectores de recarga, com endereço e coordenadas. Importado do Open Charge Map. |
+| Eletroposto | `Station` | Local físico com um ou mais conectores de recarga, com endereço e coordenadas. Importado do Open Charge Map ou cadastrado pelo operador. |
 | Conector | `Connector` | Ponto de recarga de um eletroposto onde um veículo é ligado. É a menor unidade que pode ser reservada. |
 | Tipo de conector | `ConnectorType` | Padrão físico do plugue: CCS2, Tipo 2, CHAdeMO ou GB/T. Determina quais veículos podem usar o conector. |
 | Potência | `PowerKw` | Potência máxima do conector, em kW. Define se a recarga é lenta (AC) ou rápida (DC). |
@@ -25,11 +25,12 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | --- | --- | --- |
 | Conector reservável | `ReservableConnector` | Cópia local, no Reservations, dos dados de um conector necessários para reservar (id, eletroposto, tipo, potência, status operacional). É alimentada pelo `StationSynced`. Não é o mesmo objeto do Stations. |
 | Reserva | `Reservation` | Direito de um motorista usar um conector durante uma janela de tempo. É o agregado central do Reservations. |
+| Estado da reserva | `ReservationStatus` | `AwaitingPayment` (aguardando pagamento), `Confirmed` (confirmada), `Charging` (em recarga), `Completed` (concluída), `Cancelled` (cancelada), `Expired` (expirada) ou `Failed` (falhou). |
 | Janela da reserva | `ReservationWindow` | Início e fim do período reservado. Duas reservas confirmadas do mesmo conector nunca têm janelas sobrepostas. |
 | Tolerância de chegada | `ArrivalGracePeriod` | Tempo, contado do início da janela, que o motorista tem para iniciar a recarga antes de a reserva expirar. 15 minutos (regra de negócio). |
 | Expiração | `Expired` | Fim de uma reserva porque a recarga não começou dentro da tolerância de chegada. |
 | Cancelamento | `Cancelled` | Fim de uma reserva por decisão do motorista antes do início da recarga. |
-| Sessão de recarga | `ChargingSession` | Período em que o conector entrega energia ao veículo. Começa quando o carregador confirma o início e termina quando a recarga é encerrada. Toda sessão nasce de uma reserva. |
+| Sessão de recarga | `ChargingSession` | Período em que o conector entrega energia ao veículo. Começa quando o carregador confirma o início e termina quando a recarga é encerrada. Toda sessão nasce de uma reserva e é um agregado separado dela, porque recebe muitas leituras. |
 | Leitura do medidor | `MeterReading` | Valor de energia acumulada (kWh) informado periodicamente pelo carregador durante a sessão. |
 | Energia entregue | `EnergyDeliveredKwh` | Total de kWh entregues na sessão, calculado a partir da última leitura do medidor. |
 | Saga de recarga | `ChargingSaga` | Processo que coordena reserva, pagamento e recarga entre os serviços, do início ao fim, incluindo as compensações. |
@@ -40,6 +41,9 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | Termo | No código | Definição |
 | --- | --- | --- |
 | Tarifa | `Tariff` | Preço por kWh entregue. A recarga é cobrada só pela energia, não pelo tempo. |
+| Tabela de preços | `PriceList` | Tarifa padrão, teto da pré-autorização e taxa de não comparecimento, com versões e início de vigência. Mudar um preço cria uma versão nova (ADR 0019). |
+| Estimativa | `Quote` | Consulta da tarifa e do valor estimado antes de reservar. Não bloqueia nada. |
+| Conector precificável | `PricedConnector` | Cópia local, no Billing, do conector (eletroposto, operador, potência), alimentada pelo `StationSynced`. |
 | Política de tarifas | `TariffPolicy` | Regra que define a tarifa de um conector a partir do operador, do eletroposto e do conector. No MVP devolve a tarifa padrão definida pelo administrador. |
 | Valor estimado | `EstimatedAmount` | Valor pré-autorizado antes da recarga: potência do conector × duração da janela × tarifa, limitado a um teto. |
 | Taxa de não comparecimento | `NoShowFee` | Valor fixo cobrado quando a reserva expira porque o motorista não iniciou a recarga dentro da tolerância. É capturado da pré-autorização; o restante é liberado. |
@@ -66,8 +70,8 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | Termo | No código | Definição |
 | --- | --- | --- |
 | Chave de idempotência | `Idempotency-Key` | Identificador enviado pelo cliente em um POST. Repetir a requisição com a mesma chave devolve o mesmo resultado, sem criar uma segunda reserva ou cobrança. |
-| Comando | `...Command` | Mensagem que pede a um serviço que faça algo (ex.: `AuthorizePayment`). Tem um único destinatário e pode ser recusada. |
-| Evento | `...Event` ou verbo no passado | Mensagem que informa algo que já aconteceu (ex.: `PaymentAuthorized`). Pode ter vários consumidores e não é recusada. |
+| Comando | nome no imperativo, sem sufixo | Mensagem que pede a um serviço que faça algo (ex.: `AuthorizePayment`). Tem um único destinatário e pode ser recusada. |
+| Evento | nome no particípio, sem sufixo | Mensagem que informa algo que já aconteceu (ex.: `PaymentAuthorized`). Pode ter vários consumidores e não é recusada. |
 
 ## Carregadores reais
 

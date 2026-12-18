@@ -9,7 +9,7 @@ A recarga envolve reserva, pré-autorização, início da sessão, medição e c
 
 ## Decisão
 
-Uma saga orquestrada pelo MassTransit no Reservations coordena o fluxo, os timeouts e as compensações. A captura do pagamento é o passo pivô.
+Uma saga orquestrada pelo MassTransit no Reservations coordena o fluxo, os timeouts e as compensações. A captura do pagamento é o passo pivô. Os estados estão no [diagrama da saga](../architecture/README.md#saga-de-recarga), e as mensagens e os prazos, no [catálogo de mensagens](../requirements/catalogo-de-mensagens.md).
 
 ## Consequências
 
