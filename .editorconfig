@@ -31,7 +31,7 @@ csharp_style_var_for_built_in_types = false:suggestion
 # Chaves sempre, mesmo em if de uma linha
 csharp_prefer_braces = true:warning
 
-# Campos privados com _camelCase
+# Campos privados de instância com _camelCase
 dotnet_naming_rule.private_fields_underscore.symbols = private_fields
 dotnet_naming_rule.private_fields_underscore.style = underscore_camel
 dotnet_naming_rule.private_fields_underscore.severity = warning
@@ -39,6 +39,16 @@ dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_style.underscore_camel.required_prefix = _
 dotnet_naming_style.underscore_camel.capitalization = camel_case
+
+# Campos privados static readonly em PascalCase (como constantes).
+# Regra mais específica (tem modificadores), por isso vence a de cima.
+dotnet_naming_rule.private_static_readonly_pascal.symbols = private_static_readonly_fields
+dotnet_naming_rule.private_static_readonly_pascal.style = pascal_case
+dotnet_naming_rule.private_static_readonly_pascal.severity = warning
+dotnet_naming_symbols.private_static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_readonly_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_readonly_fields.required_modifiers = static, readonly
+dotnet_naming_style.pascal_case.capitalization = pascal_case
 
 # CA1716 protege consumidores em VB.NET (ex.: tipo Error). O projeto é só C#.
 dotnet_diagnostic.CA1716.severity = none
