@@ -29,6 +29,8 @@
 
 - O analisador CA1716 quebrou o primeiro build por causa do nome `Error`. Resolvido no `.editorconfig`, com o motivo registrado.
 
+- No primeiro push, o workflow `quality` falhou no `dotnet format`: "Naming rule violation: Missing prefix: '_'" no campo `private static readonly Error SlotUnavailable` dos testes. A regra de nomes exigia `_` em todo campo privado, inclusive `static readonly`, que por convenção usa PascalCase. O `dotnet build` não acusou porque a regra de nomes (IDE1006) não roda no build, só no `dotnet format` e no editor. Solução: uma regra mais específica no `.editorconfig` para campos `private static readonly` em PascalCase. É um exemplo da CI pegando o que a máquina local deixou passar.
+
 ## Como verificar
 
 ```bash
