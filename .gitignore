@@ -1,0 +1,41 @@
+# Build e IDE (.NET / Visual Studio)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+TestResults/
+*.trx
+coverage*.xml
+*.coverage
+artifacts/
+
+# VS Code e Rider
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Front-end (React)
+node_modules/
+dist/
+*.local
+
+# Segredos e ambiente local: nunca versionar
+.env
+*.env
+!*.env.example
+appsettings.*.local.json
+secrets.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Sistema operacional
+Thumbs.db
+.DS_Store

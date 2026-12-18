@@ -1,0 +1,31 @@
+# Atualizações semanais de dependências, agrupadas para gerar poucos PRs.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      testes:
+        patterns: ["xunit*", "Microsoft.Testing.*"]
+    ignore:
+      # MassTransit fica na v8 (Apache 2.0). A v9 é comercial (ADR 0002).
+      - dependency-name: "MassTransit*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /deploy/compose
+    schedule:
+      interval: weekly
+      day: monday

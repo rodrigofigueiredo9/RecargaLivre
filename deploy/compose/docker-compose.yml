@@ -1,0 +1,104 @@
+# Infraestrutura local da Fase 0. Uso, a partir desta pasta:
+#   docker compose up -d        sobe tudo
+#   docker compose ps           mostra o estado dos health checks
+#   docker compose down         derruba (os volumes com dados continuam)
+# As imagens têm versão fixada; o Dependabot propõe as atualizações.
+
+name: recargalivre
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: recargalivre-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?defina MSSQL_SA_PASSWORD no .env}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [recargalivre]
+
+  mongodb:
+    image: mongo:8.0
+    container_name: recargalivre-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?defina MONGO_ROOT_USER no .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?defina MONGO_ROOT_PASSWORD no .env}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [recargalivre]
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: recargalivre-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?defina RABBITMQ_USER no .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?defina RABBITMQ_PASSWORD no .env}
+    ports:
+      - "5672:5672"     # AMQP (aplicações)
+      - "15672:15672"   # painel de administração: http://localhost:15672
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks: [recargalivre]
+
+  redis:
+    image: redis:8-alpine
+    container_name: recargalivre-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [recargalivre]
+
+  # Grafana + Tempo + Loki + Prometheus + OpenTelemetry Collector em uma imagem só,
+  # feita para desenvolvimento. Em produção (Fase 10+) cada peça roda separada.
+  observability:
+    image: grafana/otel-lgtm:0.44.0
+    container_name: recargalivre-observability
+    ports:
+      - "3000:3000"   # Grafana: http://localhost:3000 (admin / admin)
+      - "4317:4317"   # OTLP gRPC (as APIs enviam traces, métricas e logs aqui)
+      - "4318:4318"   # OTLP HTTP
+    volumes:
+      - observability-data:/data
+    networks: [recargalivre]
+
+volumes:
+  sqlserver-data:
+  mongodb-data:
+  rabbitmq-data:
+  redis-data:
+  observability-data:
+
+networks:
+  recargalivre:
+    name: recargalivre

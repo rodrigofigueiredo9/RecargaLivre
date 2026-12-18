@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Só código técnico compartilhado. Regra de negócio nunca entra aqui. -->
+  <PropertyGroup>
+    <RootNamespace>RecargaLivre.BuildingBlocks</RootNamespace>
+  </PropertyGroup>
+
+</Project>

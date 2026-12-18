@@ -1,0 +1,13 @@
+<Project>
+  <!-- Central Package Management: as versões de todos os pacotes ficam só aqui -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="Testes">
+    <!-- xUnit v3 roda sobre o Microsoft.Testing.Platform (MTP), sem VSTest -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BuildingBlocks/RecargaLivre.BuildingBlocks/RecargaLivre.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RecargaLivre.BuildingBlocks.UnitTests/RecargaLivre.BuildingBlocks.UnitTests.csproj" />
+  </Folder>
+</Solution>
