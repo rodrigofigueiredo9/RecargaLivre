@@ -21,3 +21,4 @@ Cada decisão de arquitetura tem um arquivo curto. Enquanto a decisão ainda nã
 | [0015](0015-versionamento-de-api-na-url.md) | Versionamento de API na URL | aceito |
 | [0016](0016-testes-de-arquitetura-com-netarchtest-na-ci.md) | Testes de arquitetura com NetArchTest na CI | aceito |
 | [0017](0017-dotnet-11-como-plataforma-do-back-end.md) | .NET 11 como plataforma do back-end | aceito |
+| [0018](0018-preparacao-para-operadores-reais.md) | Preparação para operadores reais | aceito |

@@ -7,6 +7,8 @@
 
 - Entrega 1: [glossário](../requirements/glossario.md) com os termos de cada bounded context, o nome de cada um no código e os termos a evitar; [personas](../requirements/personas.md) (motorista, operador, administrador e atores externos); índice de `docs/requirements/`.
 
+- Entrega 2: [regras de negócio](../requirements/regras-de-negocio.md) RN-001 a RN-041, agrupadas por contexto, com uma tabela de parâmetros e valores padrão; [histórias de usuário](../requirements/historias-de-usuario.md) US-01 a US-22 em 6 épicos, cada uma ligada às regras e com critérios de aceite em Gherkin.
+
 ## Decisões tomadas
 
 - Documentação em português e código em inglês. O glossário é a ponte: cada termo tem o nome exato que terá no código.
@@ -18,10 +20,19 @@
   - cobrança só por kWh entregue;
   - não comparecimento gera uma taxa fixa, capturada da pré-autorização, e o restante é liberado. Isso muda a compensação da expiração na saga: em vez de anular tudo, captura a taxa (`CaptureNoShowFee`);
   - a pré-autorização é a estimativa da janela (potência × duração × tarifa), com teto.
+- Regras numeradas por faixa de contexto (001 Stations, 010 Reservations, 020 recarga, 030 Billing, 040 acesso), com espaço para regras novas em cada faixa. Uma regra revogada não é apagada e o número não é reutilizado.
+- A tarifa fica congelada na reserva (RN-031): o motorista paga o preço que viu ao reservar.
+- Cancelamento gratuito até o início da janela; depois disso, só a expiração com taxa (RN-015 a RN-017).
+- Uma reserva ativa por motorista (RN-013), para evitar que alguém bloqueie vários conectores.
+- Conector colocado fora de serviço cancela as reservas futuras com anulação integral (RN-018).
+- Arredondamento comercial (meio para cima) em 2 casas; em C#, `MidpointRounding.AwayFromZero`, porque o padrão do `Math.Round` é o arredondamento bancário.
+- ADR 0018, preparação para operadores reais: eletroposto independente da origem (`Source`, `ExternalId` e cadastro manual, RN-007 e US-23), `OperatorId` em eletroposto, reserva e pagamento (RN-008), tarifa obtida de uma política (RN-030) e mensagens do carregador mapeadas para o OCPP, para um futuro OCPP Gateway substituir o simulador.
+- No glossário, a pré-autorização passou a se chamar `PaymentAuthorization` no código, e não `Authorization`, para não confundir com a autorização de acesso do ASP.NET Core.
+- Valores padrão propostos e configuráveis: tarifa R$ 2,00/kWh, teto da pré-autorização R$ 300,00, taxa de não comparecimento R$ 5,00, janela de 30 a 120 minutos, antecedência de até 7 dias.
 
 ## Conceitos aprendidos
 
-- Linguagem ubíqua, bounded context, persona.
+- Linguagem ubíqua, bounded context, persona, história de usuário (critério INVEST), critérios de aceite em Gherkin, rastreabilidade de regra até teste.
 
 ## Problemas e como foram resolvidos
 
@@ -29,4 +40,4 @@
 
 ## Próximos passos
 
-- Entrega 2: regras de negócio numeradas e histórias de usuário com Gherkin.
+- Entrega 3: casos de uso, Event Storming, context map e catálogo de mensagens.

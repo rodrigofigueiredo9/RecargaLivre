@@ -14,6 +14,8 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | Potência | `PowerKw` | Potência máxima do conector, em kW. Define se a recarga é lenta (AC) ou rápida (DC). |
 | Status operacional | `OperationalStatus` | Se o conector pode receber recargas: `Operational` ou `OutOfService`. É definido pelo operador ou pela importação. |
 | Coordenada | `GeoPoint` | Latitude e longitude de um eletroposto. Usada na busca por proximidade. |
+| Origem | `StationSource` | De onde vem o eletroposto: `Imported` (Open Charge Map) ou `Manual` (cadastrado pelo operador). |
+| Id externo | `ExternalId` | Identificador do eletroposto na origem externa. Vazio quando a origem é manual. |
 | Importação | `StationImport` | Processo que traz eletropostos do Open Charge Map e atualiza o catálogo. |
 | Sincronização de estação | `StationSynced` | Evento publicado quando um eletroposto é criado ou alterado no catálogo, para os outros serviços atualizarem suas cópias. |
 
@@ -37,11 +39,12 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 
 | Termo | No código | Definição |
 | --- | --- | --- |
-| Tarifa | `Tariff` | Preço por kWh entregue, definido pelo administrador. A recarga é cobrada só pela energia, não pelo tempo. |
+| Tarifa | `Tariff` | Preço por kWh entregue. A recarga é cobrada só pela energia, não pelo tempo. |
+| Política de tarifas | `TariffPolicy` | Regra que define a tarifa de um conector a partir do operador, do eletroposto e do conector. No MVP devolve a tarifa padrão definida pelo administrador. |
 | Valor estimado | `EstimatedAmount` | Valor pré-autorizado antes da recarga: potência do conector × duração da janela × tarifa, limitado a um teto. |
 | Taxa de não comparecimento | `NoShowFee` | Valor fixo cobrado quando a reserva expira porque o motorista não iniciou a recarga dentro da tolerância. É capturado da pré-autorização; o restante é liberado. |
 | Pagamento | `Payment` | Agregado que acompanha o dinheiro de uma reserva: pré-autorização, captura ou anulação. |
-| Pré-autorização | `Authorization` | Bloqueio de um valor no meio de pagamento do motorista antes da recarga, sem cobrar. Garante que ele pode pagar. |
+| Pré-autorização | `PaymentAuthorization` | Bloqueio de um valor no meio de pagamento do motorista antes da recarga, sem cobrar. Garante que ele pode pagar. |
 | Captura | `Capture` | Cobrança efetiva do valor final da recarga, limitada ao valor pré-autorizado. É o passo pivô da saga: depois dela não se desfaz nada automaticamente. |
 | Anulação | `Void` | Liberação da pré-autorização sem cobrança, quando a recarga não acontece por motivo que não é culpa do motorista (pagamento recusado, carregador falhou, cancelamento dentro do prazo). |
 | Pagamento pendente | `PaymentPending` | Situação em que a recarga terminou mas a captura falhou. A cobrança é tentada de novo; a recarga não é desfeita. |
@@ -54,7 +57,8 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | Termo | No código (role no Keycloak) | Definição |
 | --- | --- | --- |
 | Motorista | `driver` | Pessoa que busca eletropostos, reserva conectores, recarrega e paga. |
-| Operador | `operator` | Pessoa que administra eletropostos: importa do Open Charge Map, coloca conectores fora de serviço e acompanha a ocupação. |
+| Operador | `operator` | Pessoa que administra eletropostos: cadastra ou importa do Open Charge Map, coloca conectores fora de serviço e acompanha a ocupação. |
+| Empresa operadora | `OperatorId` | Dona de um conjunto de eletropostos (no mercado, CPO, *Charge Point Operator*). Todo eletroposto, reserva e pagamento tem o operador gravado. |
 | Administrador | `admin` | Equipe da plataforma: define tarifas, consulta qualquer reserva ou pagamento e resolve pagamentos pendentes. |
 
 ## Termos técnicos usados nas regras
@@ -64,6 +68,14 @@ Quando um termo pertence a um bounded context, ele aparece na seção daquele co
 | Chave de idempotência | `Idempotency-Key` | Identificador enviado pelo cliente em um POST. Repetir a requisição com a mesma chave devolve o mesmo resultado, sem criar uma segunda reserva ou cobrança. |
 | Comando | `...Command` | Mensagem que pede a um serviço que faça algo (ex.: `AuthorizePayment`). Tem um único destinatário e pode ser recusada. |
 | Evento | `...Event` ou verbo no passado | Mensagem que informa algo que já aconteceu (ex.: `PaymentAuthorized`). Pode ter vários consumidores e não é recusada. |
+
+## Carregadores reais
+
+| Termo | No código | Definição |
+| --- | --- | --- |
+| OCPP | — | *Open Charge Point Protocol*, protocolo aberto que carregadores reais usam para conversar com o sistema central. |
+| OCPP Gateway | `OcppGateway` | Serviço futuro que fala OCPP com carregadores reais e publica as mesmas mensagens do Charger Simulator (ADR 0018). |
+| Transação do carregador | `ChargerTransactionId` | Identificador que o carregador dá a uma recarga. Vem em todos os eventos do carregador. |
 
 ## Termos a evitar
 
