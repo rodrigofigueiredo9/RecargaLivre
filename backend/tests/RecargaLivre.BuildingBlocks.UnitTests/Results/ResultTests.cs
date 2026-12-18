@@ -41,7 +41,7 @@ public class ResultTests
         var result = Result.Success(42);
 
         Assert.True(result.IsSuccess);
-        Assert.Equal(42, result.Value);
+        Assert.Equal(43, result.Value);
     }
 
     [Fact]
