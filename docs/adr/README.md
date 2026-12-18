@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Cada decisão de arquitetura tem um arquivo curto. Um ADR aceito não é editado: se a decisão mudar, um ADR novo o substitui. Modelo: [0000-template.md](0000-template.md).
+Cada decisão de arquitetura tem um arquivo curto. Enquanto a decisão ainda não foi implementada, o ADR pode ser ajustado. Depois que existe código baseado nela, o ADR não é editado: se a decisão mudar, um ADR novo o substitui e o antigo fica com status "substituído". Modelo: [0000-template.md](0000-template.md).
 
 | ADR | Decisão | Status |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Cada decisão de arquitetura tem um arquivo curto. Um ADR aceito não é editado
 | [0006](0006-sql-server-mongodb-e-redis.md) | SQL Server, MongoDB e Redis | aceito |
 | [0007](0007-opentelemetry-com-grafana-tempo-loki-e-prometheus.md) | OpenTelemetry com Grafana, Tempo, Loki e Prometheus | aceito |
 | [0008](0008-handlers-e-mapeamentos-escritos-a-mao-sem-mediatr-e-automapp.md) | Handlers e mapeamentos escritos à mão, sem MediatR e AutoMapper | aceito |
-| [0009](0009-controllers-com-apicontroller.md) | Controllers com [ApiController] | aceito |
+| [0009](0009-controllers-e-minimal-api-por-tipo-de-servico.md) | Controllers e Minimal API conforme o tipo de serviço | aceito |
 | [0010](0010-docker-compose-depois-kind-depois-aws.md) | Docker Compose, depois kind, depois AWS | aceito |
 | [0011](0011-fluxo-de-git-com-main-protegida-e-ci-obrigatoria.md) | Fluxo de Git com main protegida e CI obrigatória | aceito |
 | [0012](0012-visual-studio-no-back-end-vs-code-no-front-end.md) | Visual Studio no back-end, VS Code no front-end | aceito |
