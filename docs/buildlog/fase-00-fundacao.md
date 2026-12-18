@@ -1,7 +1,8 @@
 # Fase 0: Fundação do repositório
 
-- **Período:** 2026-12-18 a (em andamento)
-- **PRs:** (o primeiro commit vai direto na main; daqui em diante, só por PR)
+- **Período:** 2026-12-18 a 2026-12-18
+- **Repositório:** https://github.com/rodrigofigueiredo9/RecargaLivre
+- **PRs:** #3 (correção da regra de nomes), #4 (teste quebrado que entrou por falha na ruleset), #5 (revert do #4). O primeiro commit foi direto na `main`; daqui em diante, só por PR.
 
 ## O que foi construído
 
@@ -12,6 +13,7 @@
 - GitHub Actions: `ci-backend` (restore, build Release, testes, cobertura), `quality` (formatação e revisão de dependências) e `codeql`. Ações fixadas por SHA, `permissions: contents: read`, timeouts e concurrency.
 - Dependabot semanal (NuGet, Actions, imagens do Compose), com MassTransit travado na v8.
 - Template de PR com checklist e ADRs 0001 a 0017.
+- `main` protegida pela ruleset `protecao-main`: PR obrigatório, só squash merge, histórico linear, conversas resolvidas, sem force push nem exclusão, e os checks `backend-build-test`, `backend-format` e `dependency-review` obrigatórios, sem exceção para administradores (ADR 0011).
 
 ## Decisões tomadas
 
@@ -31,6 +33,10 @@
 
 - No primeiro push, o workflow `quality` falhou no `dotnet format`: "Naming rule violation: Missing prefix: '_'" no campo `private static readonly Error SlotUnavailable` dos testes. A regra de nomes exigia `_` em todo campo privado, inclusive `static readonly`, que por convenção usa PascalCase. O `dotnet build` não acusou porque a regra de nomes (IDE1006) não roda no build, só no `dotnet format` e no editor. Solução: uma regra mais específica no `.editorconfig` para campos `private static readonly` em PascalCase. É um exemplo da CI pegando o que a máquina local deixou passar.
 
+- O `dependency-review` falhou com "Forbidden" no primeiro PR. O dependency graph vem desligado em repositórios novos, e sem ele não há lista de dependências para comparar. Solução: ativar Dependency graph e Dependabot alerts em Settings > Advanced Security.
+
+- O primeiro teste de bloqueio falhou: um PR com teste quebrado (`Assert.Equal(43, ...)`) foi mergeado na `main`. Consultando `GET /repos/{owner}/{repo}/rules/branches/main`, a ruleset tinha as regras de PR, histórico linear e force push, mas não a de status checks. A opção foi marcada sem nenhum check adicionado em "Add checks", e o GitHub não salva a regra vazia. Solução: adicionar os três checks à ruleset e desfazer o commit com um PR de revert (#5), sem reescrever o histórico. No segundo teste o botão "Squash and merge" ficou desabilitado e os três checks aparecem como "Required". Lição: depois de configurar uma proteção, testar com um caso que deve ser recusado e conferir as regras efetivas pela API.
+
 ## Como verificar
 
 ```bash
@@ -46,6 +52,5 @@ docker compose ps       # todos "healthy", exceto observability (sem health chec
 
 ## Próximos passos
 
-- Publicar no GitHub, configurar a proteção da `main` e o quadro Kanban.
-- Abrir um PR de teste verde e um PR com teste quebrado, que não pode ser mergeado.
+- Criar o quadro Kanban no GitHub Projects.
 - Fase 1: requisitos e modelagem.
