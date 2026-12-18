@@ -28,7 +28,7 @@ services:
     networks: [recargalivre]
 
   mongodb:
-    image: mongo:8.0
+    image: mongo:9.0
     container_name: recargalivre-mongodb
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?defina MONGO_ROOT_USER no .env}
