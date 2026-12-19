@@ -1,6 +1,6 @@
 # Fase 1: Requisitos e modelagem de domínio
 
-- **Período:** 2026-12-18 a (em andamento)
+- **Período:** 2026-12-18 a 2026-12-18
 - **PRs:** (um por entrega)
 
 ## O que foi construído
@@ -11,7 +11,15 @@
 
 - Entrega 3: [casos de uso](../requirements/casos-de-uso.md) UC-01 a UC-09, [Event Storming](../requirements/event-storming.md), [context map](../requirements/context-map.md) e [catálogo de mensagens](../requirements/catalogo-de-mensagens.md), com diagramas Mermaid; [diagrama da saga](../architecture/README.md#saga-de-recarga) refeito.
 
+- Entrega 4: [backlog](../requirements/backlog.md) com as 23 histórias priorizadas por MoSCoW (13 Must, 8 Should, 2 Could, 6 itens Won't), fase e dependências de cada uma; regras do quadro Kanban (colunas, limites de WIP, Definition of Ready e Definition of Done); templates de issue para história e tarefa técnica; script `scripts/github/criar-backlog.ps1`, que cria labels, milestones, issues e o GitHub Project.
+
 ## Decisões tomadas
+
+- Entrega 4:
+  - Must abaixo de cerca de 60% das histórias; US-02, US-08 e US-12 ficaram como Should por isso.
+  - Kanban em vez de Scrum com sprints, por ser uma pessoa só com ritmo variável; WIP de 2 em andamento e 2 em revisão.
+  - Cada issue fica no milestone da fase em que a história fica pronta; no início de cada fase as histórias são quebradas em tarefas do tamanho de um PR.
+  - O backlog em Markdown é a fonte; o quadro do GitHub é gerado por script, para poder ser recriado.
 
 - Entrega 3:
   - ADR 0019: só o Billing calcula dinheiro (estimativa, pré-autorização, captura, taxa). O Reservations manda ids, janela e energia; o Billing consome `StationSynced` para saber a potência e mantém os preços em versões com vigência.
@@ -45,6 +53,7 @@
 ## Conceitos aprendidos
 
 - Linguagem ubíqua, bounded context, persona, história de usuário (critério INVEST), critérios de aceite em Gherkin, rastreabilidade de regra até teste.
+- Priorização MoSCoW, Kanban (WIP, fluxo puxado), Definition of Ready e Definition of Done.
 - Caso de uso (fluxo principal, alternativo e de erro), Event Storming (evento, comando, agregado, política, modelo de leitura), invariante e limite de agregado, subdomínio core/supporting/generic, context map (ACL, Open Host Service, Published Language, Customer/Supplier, conformista), comando versus evento, mensagens fora de ordem e atrasadas.
 
 ## Problemas e como foram resolvidos
@@ -53,4 +62,4 @@
 
 ## Próximos passos
 
-- Entrega 4: backlog priorizado (MoSCoW) e quadro Kanban no GitHub Projects.
+- Fase 2: base técnica compartilhada (BuildingBlocks, template de serviço, Contracts, Keycloak, gateway e OpenTelemetry).

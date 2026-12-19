@@ -12,4 +12,4 @@ Requisitos e modelagem de domínio do RecargaLivre, produzidos na Fase 1. A orde
 | [Event Storming](event-storming.md) | Eventos, comandos, políticas e agregados por serviço | Pronto |
 | [Context map](context-map.md) | Subdomínios e relação entre os contextos | Pronto |
 | [Catálogo de mensagens](catalogo-de-mensagens.md) | Comandos e eventos do RabbitMQ, com produtor, consumidor e campos | Pronto |
-| Backlog | Histórias priorizadas (MoSCoW) e ligadas às fases | Próxima entrega |
+| [Backlog](backlog.md) | Histórias priorizadas (MoSCoW), ligadas às fases, e regras do quadro Kanban | Pronto |
