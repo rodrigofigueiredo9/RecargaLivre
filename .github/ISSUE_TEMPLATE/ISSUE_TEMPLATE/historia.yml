@@ -1,0 +1,57 @@
+name: História de usuário
+description: Uma necessidade de uma persona, com critérios de aceite
+title: "US-XX: "
+labels: ["historia"]
+body:
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Persona
+      options:
+        - Motorista
+        - Operador
+        - Administradora
+    validations:
+      required: true
+  - type: textarea
+    id: historia
+    attributes:
+      label: História
+      description: "Como <persona>, quero <ação>, para <benefício>."
+    validations:
+      required: true
+  - type: input
+    id: regras
+    attributes:
+      label: Regras de negócio
+      placeholder: RN-010, RN-012
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite (Gherkin)
+      render: gherkin
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade (MoSCoW)
+      options:
+        - Must
+        - Should
+        - Could
+    validations:
+      required: true
+  - type: input
+    id: depende
+    attributes:
+      label: Depende de
+      placeholder: US-05
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Critérios de aceite em Gherkin e regras citadas
+        - label: Dependências concluídas
+        - label: Cabe em um PR revisável, ou foi quebrada em tarefas
