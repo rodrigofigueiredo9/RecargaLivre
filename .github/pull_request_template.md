@@ -1,6 +1,6 @@
 ## O que muda
 
-<!-- Uma ou duas frases. Ligue a issue: Closes #123 -->
+<!-- Uma ou duas frases. Cite a história (US-XX) e a tarefa da fase. -->
 
 ## Como testar
 
