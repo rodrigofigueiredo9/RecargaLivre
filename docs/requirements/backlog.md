@@ -1,6 +1,6 @@
 # Backlog
 
-As 23 histórias priorizadas com MoSCoW e ligadas às fases do plano. Este arquivo é a fonte; o quadro Kanban no GitHub Projects é gerado a partir dele pelo script [`scripts/github/criar-backlog.ps1`](../../scripts/github/criar-backlog.ps1).
+As 23 histórias priorizadas com MoSCoW e ligadas às fases do plano. A prioridade diz o que forma o MVP e o que pode esperar se o tempo apertar.
 
 ## Prioridades
 
@@ -95,29 +95,13 @@ flowchart LR
 
 Azul = Must; borda cinza = Should; tracejado = Could.
 
-## Quadro Kanban
+## Como as tarefas são conduzidas
 
-Kanban, e não Scrum com sprints, porque o projeto tem uma pessoa só e ritmo variável: o que importa é o fluxo contínuo e não ter trabalho demais aberto ao mesmo tempo. Do Scrum aproveitamos a Definition of Ready, a Definition of Done e a revisão no fim de cada fase (BUILDLOG).
+Não usamos quadro Kanban nem issues: numa equipe de uma pessoa, mover cartões entre colunas é burocracia sem ganho. As tarefas são acompanhadas internamente, e o histórico fica nos PRs e no [BUILDLOG](../buildlog/) de cada fase. No início de cada fase, as histórias dela são quebradas em tarefas do tamanho de um PR.
 
-| Coluna | O que está ali | Limite de WIP |
-| --- | --- | --- |
-| Backlog | Histórias e tarefas ainda não preparadas | sem limite |
-| Ready | Atende à Definition of Ready; pode ser puxada | 5 |
-| In progress | Branch aberta, código ou documento sendo escrito | 2 |
-| In review | PR aberto, CI rodando, revisão | 2 |
-| Done | Squash merge na `main` e Definition of Done atendida | sem limite |
-
-No início de cada fase, cada história da fase é quebrada em tarefas técnicas (sub-issues), cada uma do tamanho de um PR. Exemplo: a US-05 na Fase 4 vira "agregado Reservation e invariantes", "endpoint POST com validação" e "concorrência com rowversion".
-
-### Definition of Ready
-- [ ] Ligada a uma história (US) ou é tarefa técnica com objetivo claro
-- [ ] Critérios de aceite em Gherkin e regras (RN) citadas
-- [ ] Dependências concluídas
-- [ ] Cabe em um PR revisável; se não couber, é quebrada
-
-### Definition of Done
-- [ ] Cada cenário Gherkin tem teste automatizado; testes de unidade citam a regra no nome (ex.: `RN012_janela_sobreposta_e_recusada`)
-- [ ] CI verde: build, testes, formatação, CodeQL e análise de dependências
-- [ ] PR com o template preenchido, ligado à issue (`Closes #n`), merge por squash
-- [ ] Documentação atualizada: ADR se houve decisão, catálogo de mensagens se mudou contrato, BUILDLOG da fase
-- [ ] Sem warnings novos
+Cada tarefa só é considerada pronta quando:
+- cada cenário Gherkin coberto por ela tem teste automatizado, e os testes de unidade citam a regra no nome (ex.: `RN012_janela_sobreposta_e_recusada`);
+- a CI está verde: build, testes, formatação, CodeQL e análise de dependências;
+- o PR segue o template e entra por squash merge;
+- a documentação foi atualizada: ADR se houve decisão, catálogo de mensagens se mudou contrato, BUILDLOG da fase;
+- não há warnings novos.
