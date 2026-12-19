@@ -52,5 +52,4 @@ docker compose ps       # todos "healthy", exceto observability (sem health chec
 
 ## Próximos passos
 
-- Criar o quadro Kanban no GitHub Projects.
 - Fase 1: requisitos e modelagem.
