@@ -7,9 +7,21 @@
 
 - Entrega 1: [glossário](../requirements/glossario.md) com os termos de cada bounded context, o nome de cada um no código e os termos a evitar; [personas](../requirements/personas.md) (motorista, operador, administrador e atores externos); índice de `docs/requirements/`.
 
-- Entrega 2: [regras de negócio](../requirements/regras-de-negocio.md) RN-001 a RN-041, agrupadas por contexto, com uma tabela de parâmetros e valores padrão; [histórias de usuário](../requirements/historias-de-usuario.md) US-01 a US-22 em 6 épicos, cada uma ligada às regras e com critérios de aceite em Gherkin.
+- Entrega 2: [regras de negócio](../requirements/regras-de-negocio.md) RN-001 a RN-041, agrupadas por contexto, com uma tabela de parâmetros e valores padrão; [histórias de usuário](../requirements/historias-de-usuario.md) US-01 a US-23 em 6 épicos, cada uma ligada às regras e com critérios de aceite em Gherkin.
+
+- Entrega 3: [casos de uso](../requirements/casos-de-uso.md) UC-01 a UC-09, [Event Storming](../requirements/event-storming.md), [context map](../requirements/context-map.md) e [catálogo de mensagens](../requirements/catalogo-de-mensagens.md), com diagramas Mermaid; [diagrama da saga](../architecture/README.md#saga-de-recarga) refeito.
 
 ## Decisões tomadas
+
+- Entrega 3:
+  - ADR 0019: só o Billing calcula dinheiro (estimativa, pré-autorização, captura, taxa). O Reservations manda ids, janela e energia; o Billing consome `StationSynced` para saber a potência e mantém os preços em versões com vigência.
+  - `ChargingSession` é agregado separado da `Reservation`, porque recebe leituras frequentes e não deve disputar a linha da reserva.
+  - Sobreposição de janelas e limite de reservas ativas são regras entre várias reservas; ficam no caso de uso, protegidas pela `rowversion` do `ReservableConnector`.
+  - Estados da reserva: `AwaitingPayment`, `Confirmed`, `Charging`, `Completed`, `Cancelled`, `Expired`, `Failed`. A saga tem estados a mais (`StartingCharge`, `Stopping`, `Capturing`, `PaymentPending`).
+  - Regra nova RN-025: carregador que não confirma o fim em 60 segundos tem a sessão fechada com a última leitura.
+  - Mensagens sem sufixo `Command`/`Event`; evento é do publicador, comando é de quem executa, e o contrato do carregador é do Reservations.
+  - `StationSynced` leva o estado completo e um número de versão, porque o RabbitMQ não garante ordem.
+  - Mensagens atrasadas têm reação definida (pré-autorização tardia é anulada; início tardio do carregador é parado).
 
 - Documentação em português e código em inglês. O glossário é a ponte: cada termo tem o nome exato que terá no código.
 - O conector que o Reservations usa é uma cópia local (`ReservableConnector`), alimentada pelo evento `StationSynced`, e não o `Connector` do Stations. É o mesmo conceito do mundo real com um modelo diferente em cada contexto.
@@ -33,6 +45,7 @@
 ## Conceitos aprendidos
 
 - Linguagem ubíqua, bounded context, persona, história de usuário (critério INVEST), critérios de aceite em Gherkin, rastreabilidade de regra até teste.
+- Caso de uso (fluxo principal, alternativo e de erro), Event Storming (evento, comando, agregado, política, modelo de leitura), invariante e limite de agregado, subdomínio core/supporting/generic, context map (ACL, Open Host Service, Published Language, Customer/Supplier, conformista), comando versus evento, mensagens fora de ordem e atrasadas.
 
 ## Problemas e como foram resolvidos
 
@@ -40,4 +53,4 @@
 
 ## Próximos passos
 
-- Entrega 3: casos de uso, Event Storming, context map e catálogo de mensagens.
+- Entrega 4: backlog priorizado (MoSCoW) e quadro Kanban no GitHub Projects.

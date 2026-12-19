@@ -41,6 +41,7 @@ Os valores entre parênteses vêm da tabela de parâmetros no fim do documento. 
 | RN-022 | A recarga termina quando o motorista a encerra, quando o carregador informa carga completa ou, no máximo, no fim da janela, quando o sistema a encerra. |
 | RN-023 | As leituras do medidor são acumuladas e só crescem. Uma leitura menor que a anterior ou repetida é ignorada. |
 | RN-024 | A energia entregue é a última leitura do medidor da sessão, em kWh com 3 casas decimais. |
+| RN-025 | Se o carregador não confirmar o encerramento em 60 segundos (prazo do carregador), a sessão é encerrada com a última leitura recebida e a cobrança segue normalmente. |
 
 ## Cobrança (Billing)
 
@@ -74,7 +75,7 @@ Os valores entre parênteses vêm da tabela de parâmetros no fim do documento. 
 | Antecedência máxima | 7 dias | Sim | RN-011 |
 | Limite de reservas ativas por motorista | 1 | Sim | RN-013 |
 | Prazo da pré-autorização | 2 minutos | Sim | RN-014 |
-| Prazo do carregador para iniciar | 60 segundos | Sim | RN-021 |
+| Prazo do carregador para iniciar e para encerrar | 60 segundos | Sim | RN-021, RN-025 |
 | Tarifa padrão | R$ 2,00 por kWh | Sim (administrador) | RN-030, RN-031 |
 | Teto da pré-autorização | R$ 300,00 | Sim (administrador) | RN-032 |
 | Taxa de não comparecimento | R$ 5,00 | Sim (administrador) | RN-035 |
